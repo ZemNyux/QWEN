@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* City Morgue Theme */
+:root {
+    --color-blood: #8b0000;
+    --color-blood-dark: #5a0000;
+    --color-blood-bright: #ff0000;
+    --color-bg-dark: #0a0a0a;
+    --color-bg-darker: #000;
+    --color-text: #fff;
+    --color-text-dim: #aaa;
+    --shadow-glow: 0 0 20px rgba(139, 0, 0, 0.7);
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: var(--color-bg-dark);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-blood);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-blood-bright);
+}
+
+/* Animations */
+@keyframes bloodDrip {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 10px var(--color-blood-bright);
+    }
+    20%, 24%, 55% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-blood-drip {
+    animation: bloodDrip 3s linear infinite;
+}
+
+.animate-flicker {
+    animation: flicker 2s infinite;
+}
+
+.animate-shake:hover {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Utility Classes */
+.text-glow {
+    text-shadow: 0 0 10px var(--color-blood-bright);
+}
+
+.border-glow {
+    border-color: var(--color-blood);
+    box-shadow: var(--shadow-glow);
+}
+
+.bg-gradient-blood {
+    background: linear-gradient(135deg, var(--color-bg-darker), var(--color-blood-dark));
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--color-blood-bright);
+    outline-offset: 2px;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
