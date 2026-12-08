@@ -1,16 +1,75 @@
-# React + Vite
+# 🏥 QWEN — City Morgue: SPA-магазин мерча (React 18)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux%20Toolkit-2-764ABC?style=flat-square&logo=redux&logoColor=white)
+![React Query](https://img.shields.io/badge/TanStack%20Query-5-FF4154?style=flat-square)
+![Tailwind](https://img.shields.io/badge/TailwindCSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Jest](https://img.shields.io/badge/tests-Jest%20%2B%20RTL-C21325?style=flat-square&logo=jest&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+</div>
 
-## React Compiler
+Самая полная итерация сайта **City Morgue** — интернет-магазин мерча группы: каталог, музыка, концерты, корзина, чекаут и админка. Одностраничное приложение на React 18 с полноценным стеком управления состоянием: Redux Toolkit + TanStack Query + Context API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Функционал
 
-## Expanding the Oxlint configuration
+- **8 страниц через react-router**: `Home`, `Biography`, `Music`, `Merch`, `Concerts`, `Cart`, `Checkout`, `Admin` + страница 404
+- **Корзина** на `CartContext` — состав живёт в провайдере, доступен всем страницам
+- **Серверное состояние** на TanStack Query: `staleTime` 5 минут, `retry: 1`, без рефетча при возврате на вкладку
+- **Redux Toolkit** (`store.js`) под глобальное состояние
+- **Админка** (`/admin/*`) — управление контентом магазина
+- **Framer Motion** для анимаций, **styled-components + Tailwind** для стилей
+- **i18next** — мультиязычность
+- **react-hook-form** — формы чекаута и админки
+- Тесты: **Jest + React Testing Library** + enzyme (папка `tests/`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 📂 Структура
+
+```
+src/
+├── App.jsx            # роуты + провайдеры (QueryClient, Redux, Contexts, Router)
+├── store.js           # Redux Toolkit store
+├── components/        # Layout и переиспользуемые компоненты
+├── context/           # CartContext (корзина), AppContext (глобальное UI-состояние)
+├── hooks/             # кастомные хуки
+├── pages/             # Home, Biography, Music, Merch, Concerts, Cart, Checkout, Admin
+├── services/          # API-слой (axios)
+├── styles/            # globals.css и тема
+└── utils/             # хелперы
+```
+
+## 🚀 Запуск
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # прод-сборка в dist/
+npm run test       # Jest
+npm run lint       # ESLint, 0 предупреждений
+```
+
+## 💡 Заметки из практики
+
+- Три источника состояния осознанно разделены: **Redux** — глобальные данные, **Query** — серверный кэш, **Context** — корзина и UI; так проект стал упражнением «когда что использовать»
+- ⚠️ В `App.jsx` импорт `Provider as ReduxProvider` из `react-redux` закомментирован, но компонент ещё используется в JSX — при сборке нужно раскомментировать импорт
+- В `package.json` проект называется `city-morgue-site` — это не ошибка: репозиторий хранит именно эту итерацию того же проекта
+
+## 🔗 Эволюция City Morgue
+
+| Репозиторий | Версия |
+|---|---|
+| [CityMorgue](https://github.com/ZemNyux/CityMorgue) | первая |
+| [citymorgue2](https://github.com/ZemNyux/citymorgue2) | вторая |
+| [city-morgue-react](https://github.com/ZemNyux/city-morgue-react) | React-ветка |
+| [city-morgue-site](https://github.com/ZemNyux/city-morgue-site) | сайт-каталог |
+| [city-morgue-z.ai](https://github.com/ZemNyux/city-morgue-z.ai) | эксперимент с другим AI |
+| **QWEN** | **полное SPA с магазином** |
+| [ReactProject](https://github.com/ZemNyux/ReactProject) | + Dexie, JWT, Tailwind 4 |
+
+---
+
+<div align="center">
+<i>IT STEP Academy · София · Backend направление</i>
+</div>
