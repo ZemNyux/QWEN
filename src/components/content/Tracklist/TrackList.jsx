@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useQuery } from '@tanstack/react-query';
-// import { fetchTracks } from 'src/services/api.js';
+import { fetchTracks } from '../../../services/api';
 import TrackItem from './TrackItem';
-// import Loader from 'src/components/ui/Loader/L';
+import Loader from '../../ui/Loader/Loader';
 
 const ListContainer = styled.div`
   display: flex;
@@ -44,7 +44,7 @@ const TrackList = ({ onTrackSelect, albumFilter = null }) => {
         queryKey: ['tracks', albumFilter],
         queryFn: () => fetchTracks(albumFilter),
         staleTime: 5 * 60 * 1000,
-        cacheTime: 10 * 60 * 1000
+        gcTime: 10 * 60 * 1000
     });
 
     const filteredTracks = tracks?.filter(track => {
@@ -100,7 +100,7 @@ const TrackList = ({ onTrackSelect, albumFilter = null }) => {
             </FilterBar>
 
             <ListContainer role="list">
-                {filteredTracks.map((track, index) => (
+                {filteredTracks.map(track => (
                     <TrackItem
                         key={track.id}
                         track={track}

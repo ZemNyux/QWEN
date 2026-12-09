@@ -73,10 +73,12 @@ const PlayButton = styled.button`
   }
 `;
 
+const formatDuration = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
 const TrackItem = ({ track, onTrackSelect }) => {
     const [isPlaying, setIsPlaying] = useState(false);
     const audioRef = useRef(null);
-    const { play, pause, toggle } = useAudioPlayer(audioRef);
+    const { play, pause } = useAudioPlayer(audioRef);
 
     const handlePlay = async (e) => {
         e.stopPropagation();
@@ -122,7 +124,7 @@ const TrackItem = ({ track, onTrackSelect }) => {
             <TrackInfo>
                 <TrackTitle>{track.name}</TrackTitle>
                 <TrackMeta>
-                    {track.album} • {track.duration}
+                    {track.album} • {formatDuration(track.duration)}
                     {track.meaning && <span> • {track.meaning}</span>}
                 </TrackMeta>
             </TrackInfo>

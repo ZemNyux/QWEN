@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import TrackList from '../../components/content/TrackList/TrackList';
+import TrackList from '../../components/content/Tracklist/TrackList';
 
 const Container = styled.div`
   max-width: 1000px;
@@ -17,12 +17,10 @@ const Title = styled.h1`
 `;
 
 const Music = () => {
-    const [selectedTrack, setSelectedTrack] = useState(null);
-
     return (
         <Container>
             <Title>🎵 Треки City Morgue</Title>
-            <TrackList onTrackSelect={setSelectedTrack} />
+            <TrackList />
         </Container>
     );
 };

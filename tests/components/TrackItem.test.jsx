@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import TrackItem from '../../src/components/content/TrackList/TrackItem';
 
@@ -47,19 +47,18 @@ describe('TrackItem Component', () => {
 
         // Click to play
         fireEvent.click(playButton);
-        expect(playButton).toHaveTextContent('⏸');
+        await waitFor(() => expect(playButton).toHaveTextContent('⏸'));
 
         // Click to pause
         fireEvent.click(playButton);
-        expect(playButton).toHaveTextContent('▶');
+        await waitFor(() => expect(playButton).toHaveTextContent('▶'));
     });
 
     test('calls onTrackSelect when clicked', () => {
         const mockSelect = jest.fn();
         render(<TrackItem track={mockTrack} onTrackSelect={mockSelect} />);
 
-        const trackCard = screen.getByRole('listitem');
-        fireEvent.click(trackCard);
+        fireEvent.click(screen.getByText('Test Track'));
 
         expect(mockSelect).toHaveBeenCalledWith(mockTrack);
     });

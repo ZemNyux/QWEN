@@ -61,7 +61,7 @@ const Biography = () => {
             >
                 <Title>📀 Первый альбом (2018)</Title>
                 <Text>
-                    Их дебютный микстейп <Highlight>"City Morgue Vol 1: Hell or High Water"</Highlight>
+                    Их дебютный микстейп <Highlight>&quot;City Morgue Vol 1: Hell or High Water&quot;</Highlight>
                     вышел 13 октября 2018 года и включал хиты:
                 </Text>
                 <ul style={{ color: '#aaa', paddingLeft: '2rem' }}>

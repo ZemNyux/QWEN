@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-// import { Provider as ReduxProvider } from 'react-redux';
+import { Provider as ReduxProvider } from 'react-redux';
 import { store } from './store';
 import { CartProvider } from './context/CartContext.jsx';
 import { AppProvider } from './context/AppContext.jsx';
@@ -14,6 +14,7 @@ import Concerts from './pages/Concerts/Concerts.jsx';
 import Cart from './pages/Cart/Cart.jsx';
 import Checkout from './pages/Checkout/Checkout.jsx';
 import Admin from './pages/Admin/Admin.jsx';
+import { Link } from 'react-router-dom';
 import './styles/globals.css';
 
 // Configure TanStack Query
@@ -44,7 +45,7 @@ function App() {
                     <Route path="/cart" element={<Cart />} />
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/admin/*" element={<Admin />} />
-                    <Route path="*" element={<NotFound />} />
+                    <Route path="*" element={<main><h1>Страница не найдена</h1><Link to="/">На главную</Link></main>} />
                   </Routes>
                 </Layout>
               </Router>

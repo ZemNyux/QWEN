@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 export const useAudioPlayer = (audioRef) => {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -8,8 +8,6 @@ export const useAudioPlayer = (audioRef) => {
     const [isMuted, setIsMuted] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
-
-    const progressRef = useRef(null);
 
     // Setup audio event listeners
     useEffect(() => {
